@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System users with roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "Movie details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "posterUrl": { "type": "string", "format": "uri" },
+        "genre": { "type": "string" },
+        "rating": { "type": "number" }
+      },
+      "required": ["title", "description", "duration", "posterUrl"]
+    },
+    "Show": {
+      "title": "Show",
+      "description": "Movie screening instance",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "string" },
+        "theater": { "type": "string" },
+        "time": { "type": "string", "format": "date-time" },
+        "price": { "type": "number" },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "isBooked": { "type": "boolean" },
+              "bookedBy": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["movieId", "theater", "time", "price", "seats"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "User ticket booking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "showId": { "type": "string" },
+        "movieId": { "type": "string" },
+        "movieTitle": { "type": "string" },
+        "seats": { "type": "array", "items": { "type": "string" } },
+        "totalPrice": { "type": "number" },
+        "bookingDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "showId", "seats", "totalPrice", "bookingDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/movies/{movieId}": {
+      "schema": "Movie",
+      "description": "Movie catalog"
+    },
+    "/shows/{showId}": {
+      "schema": "Show",
+      "description": "Available shows"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Ticket bookings"
+    }
+  }
+}

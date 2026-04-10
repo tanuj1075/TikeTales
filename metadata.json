@@ -1,0 +1,5 @@
+{
+  "name": "CinePass - Movie Ticket Booking",
+  "description": "A full-stack movie ticket booking application inspired by BookMyShow, featuring user and admin panels, seat selection, and real-time booking.",
+  "requestFramePermissions": []
+}
